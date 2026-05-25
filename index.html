@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Oferta dashboardu przegląd struktury</title>
+<style>
+ :root {
+ --ink: #0f172a;
+ --muted: #475569;
+ --soft: #64748b;
+ --line: #e2e8f0;
+ --bg: #f8fafc;
+ --accent: #2563eb;
+ --accent-soft: #dbeafe;
+ --ok: #16a34a;
+ --warn: #f59e0b;
+ --bad: #dc2626;
+ }
+ * { box-sizing: border-box; }
+ html, body { margin: 0; padding: 0; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ background: var(--bg);
+ color: var(--ink);
+ line-height: 1.6;
+ font-size: 15px;
+ }
+ .container { max-width: 1080px; margin: 0 auto; padding: 48px 32px; }
+
+ /* Header */
+ .doc-header {
+ background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 100%);
+ color: #fff;
+ margin: -48px -32px 40px;
+ padding: 56px 48px;
+ border-radius: 0 0 12px 12px;
+ }
+ .doc-header .eyebrow {
+ font-size: .82rem;
+ letter-spacing: .02em;
+ color: #93c5fd;
+ margin-bottom: 12px;
+ font-weight: 600;
+ }
+ .doc-header h1 {
+ margin: 0 0 12px;
+ font-size: 2.2rem;
+ font-weight: 700;
+ line-height: 1.2;
+ letter-spacing: -.02em;
+ }
+ .doc-header p {
+ margin: 0;
+ color: #cbd5e1;
+ font-size: 1.05rem;
+ max-width: 720px;
+ }
+ .meta-row {
+ display: flex;
+ gap: 32px;
+ margin-top: 28px;
+ padding-top: 24px;
+ border-top: 1px solid rgba(255,255,255,.15);
+ font-size: .82rem;
+ color: #94a3b8;
+ }
+ .meta-row b { color: #fff; display: block; font-size: .92rem; margin-top: 2px; }
+
+ /* Intro */
+ .intro { margin-bottom: 48px; }
+ .intro h2 { font-size: 1.4rem; margin: 0 0 12px; }
+ .intro p { color: var(--muted); font-size: 1rem; }
+
+ /* Tab structure overview */
+ .tabs-overview {
+ background: #fff;
+ border: 1px solid var(--line);
+ border-radius: 10px;
+ padding: 28px;
+ margin-bottom: 56px;
+ }
+ .tabs-overview h2 { margin: 0 0 8px; font-size: 1.2rem; }
+ .tabs-overview p.lead { color: var(--soft); font-size: .9rem; margin: 0 0 20px; }
+ .tab-list { display: grid; gap: 10px; }
+ .tab-item {
+ display: grid;
+ grid-template-columns: 44px 1fr;
+ gap: 14px;
+ align-items: center;
+ padding: 14px 16px;
+ background: var(--bg);
+ border-radius: 8px;
+ border: 1px solid var(--line);
+ }
+ .tab-item.coming { opacity: .55; }
+ .tab-num {
+ display: flex; align-items: center; justify-content: center;
+ width: 32px; height: 32px;
+ background: var(--accent); color: #fff;
+ border-radius: 50%;
+ font-weight: 700; font-size: .82rem;
+ }
+ .tab-item.coming .tab-num { background: var(--soft); }
+ .tab-name { font-weight: 600; color: var(--ink); }
+ .tab-desc { font-size: .8rem; color: var(--soft); margin-top: 2px; }
+ .tab-pill {
+ display: inline-block;
+ background: var(--accent-soft);
+ color: var(--accent);
+ padding: 2px 10px;
+ border-radius: 12px;
+ font-size: .68rem;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: .04em;
+ margin-left: 8px;
+ }
+ .tab-item.coming .tab-pill { background: #e2e8f0; color: var(--soft); }
+
+ /* Tab section */
+ .tab-section { margin-bottom: 56px; }
+ .tab-section > h2 {
+ font-size: 1.6rem;
+ margin: 0 0 6px;
+ color: var(--ink);
+ padding-bottom: 14px;
+ border-bottom: 3px solid var(--accent);
+ display: inline-block;
+ }
+ .tab-section .sub {
+ color: var(--soft);
+ font-size: .95rem;
+ margin: 8px 0 32px;
+ }
+
+ /* Block (one chart/section described) */
+ .block {
+ background: #fff;
+ border: 1px solid var(--line);
+ border-radius: 10px;
+ padding: 24px 28px;
+ margin-bottom: 24px;
+ }
+ .block-head {
+ display: flex;
+ align-items: baseline;
+ gap: 14px;
+ margin-bottom: 6px;
+ }
+ .block-num {
+ display: inline-flex;
+ align-items: center; justify-content: center;
+ min-width: 28px; height: 28px;
+ background: var(--accent); color: #fff;
+ border-radius: 50%;
+ font-weight: 700; font-size: .78rem;
+ padding: 0 8px;
+ }
+ .block h3 { margin: 0; font-size: 1.1rem; color: var(--ink); }
+ .block .what { color: var(--soft); font-size: .82rem; margin: 0 0 16px 42px; font-weight: 500; }
+
+ .block-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 24px;
+ margin-top: 14px;
+ }
+ .block-grid.single { grid-template-columns: 1fr; }
+ .block-col h4 {
+ font-size: .72rem;
+ color: var(--soft);
+ text-transform: uppercase;
+ letter-spacing: .08em;
+ margin: 0 0 8px;
+ font-weight: 700;
+ }
+ .block-col p, .block-col ul { margin: 0; font-size: .92rem; color: var(--muted); }
+ .block-col ul { padding-left: 18px; }
+ .block-col li { margin-bottom: 6px; }
+
+ /* Screenshot slot */
+ .shot {
+ margin-top: 18px;
+ border: 2px dashed #cbd5e1;
+ border-radius: 8px;
+ background: var(--bg);
+ min-height: 180px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ flex-direction: column;
+ color: var(--soft);
+ padding: 20px;
+ text-align: center;
+ }
+ .shot img { max-width: 100%; border-radius: 6px; box-shadow: 0 4px 16px rgba(15,42,66,.08); display: block; }
+ .shot .placeholder-title {
+ font-size: .85rem; font-weight: 600; color: var(--ink); margin-bottom: 4px;
+ }
+ .shot .placeholder-fname { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .78rem; color: var(--accent); }
+
+ /* Insights box */
+ .insight {
+ background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+ border-left: 4px solid var(--warn);
+ padding: 14px 18px;
+ border-radius: 8px;
+ margin-top: 14px;
+ font-size: .88rem;
+ color: #78350f;
+ }
+ .insight b { color: #92400e; }
+
+ /* Value strip */
+ .value-strip {
+ background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+ border: 1px solid #a7f3d0;
+ border-radius: 10px;
+ padding: 16px 22px;
+ margin: 14px 0;
+ font-size: .88rem;
+ color: #065f46;
+ }
+ .value-strip b { color: #064e3b; }
+
+ /* Disclaimer */
+ .disclaimer {
+ background: #fef9c3;
+ border: 1px solid #fde047;
+ border-left: 4px solid #ca8a04;
+ padding: 14px 18px;
+ border-radius: 8px;
+ margin: 24px 0 40px;
+ font-size: .85rem;
+ color: #713f12;
+ }
+ .disclaimer b { color: #422006; }
+
+ /* Why-this-tab callout */
+ .why-tab {
+ background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+ border: 1px solid #93c5fd;
+ border-left: 5px solid var(--accent);
+ border-radius: 10px;
+ padding: 20px 24px;
+ margin: 0 0 28px;
+ }
+ .why-tab h3 {
+ margin: 0 0 10px;
+ font-size: .95rem;
+ color: #1e40af;
+ text-transform: uppercase;
+ letter-spacing: .06em;
+ font-weight: 700;
+ }
+ .why-tab .why-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 16px;
+ margin-top: 12px;
+ }
+ .why-tab .why-grid > div {
+ background: rgba(255,255,255,.6);
+ padding: 12px 14px;
+ border-radius: 8px;
+ }
+ .why-tab .why-grid h4 {
+ margin: 0 0 6px;
+ font-size: .72rem;
+ color: #1e3a8a;
+ text-transform: uppercase;
+ letter-spacing: .04em;
+ font-weight: 700;
+ }
+ .why-tab .why-grid p { margin: 0; font-size: .85rem; color: #1e3a5f; line-height: 1.55; }
+ .why-tab > p { margin: 8px 0 0; font-size: .9rem; color: #1e3a5f; line-height: 1.6; }
+
+ @media (max-width: 720px) {
+ .why-tab .why-grid { grid-template-columns: 1fr; }
+ }
+
+ /* Scope picker / pricing table */
+ .scope-picker {
+   background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 100%);
+   color: #fff;
+   border-radius: 12px;
+   padding: 32px 36px;
+   margin-bottom: 56px;
+   box-shadow: 0 10px 30px rgba(15,42,66,.18);
+ }
+ .scope-picker h2 { margin: 0 0 6px; font-size: 1.35rem; color: #fff; font-weight: 700; }
+ .scope-picker .lead { color: #93c5fd; font-size: .9rem; margin: 0 0 24px; }
+ .scope-table {
+   width: 100%; border-collapse: separate; border-spacing: 0;
+   background: rgba(255,255,255,.04); border-radius: 8px; overflow: hidden;
+   font-size: .88rem;
+ }
+ .scope-table thead th {
+   background: rgba(255,255,255,.08); color: #cbd5e1; text-align: left;
+   padding: 12px 14px; font-size: .72rem; text-transform: uppercase;
+   letter-spacing: .06em; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.1);
+ }
+ .scope-table tbody td { padding: 14px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; color: #e2e8f0; }
+ .scope-table tbody tr:last-child td { border-bottom: none; }
+ .scope-table .num { font-weight: 700; color: #93c5fd; width: 32px; text-align: center; }
+ .scope-table .tab-name { font-weight: 700; color: #fff; }
+ .scope-table .tab-blurb { font-size: .78rem; color: #94a3b8; margin-top: 3px; }
+ .scope-table .scale-pill {
+   display: inline-block; background: rgba(37,99,235,.18); color: #93c5fd;
+   padding: 3px 10px; border-radius: 12px; font-size: .7rem; font-weight: 600; white-space: nowrap;
+ }
+ .scope-table .scale-pill.per { background: rgba(245,158,11,.18); color: #fbbf24; }
+ .scope-table .price-cell { text-align: right; width: 150px; color: #fff; font-weight: 600; }
+ .scope-table .price-cell .pp {
+   display: inline-block; background: rgba(255,255,255,.08); border: 1px dashed rgba(255,255,255,.25);
+   padding: 6px 12px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+   font-size: .82rem; color: #cbd5e1;
+ }
+ .scope-table .price-cell .pp-note { display: block; font-size: .62rem; color: #94a3b8; margin-top: 4px; font-family: inherit; font-weight: 400; }
+ .scope-table tr.optional td { background: rgba(245,158,11,.04); }
+ .scope-table tr.optional .tab-name::after {
+   content: "OPCJA"; display: inline-block; background: #fef3c7; color: #92400e;
+   font-size: .58rem; font-weight: 700; padding: 1px 7px; border-radius: 8px;
+   margin-left: 8px; vertical-align: middle;
+ }
+ .scope-table tr.total td {
+   background: rgba(37,99,235,.12); border-top: 2px solid rgba(147,197,253,.35);
+   font-size: .95rem; padding: 18px 14px;
+ }
+ .scope-table tr.total .tab-name { font-size: 1rem; }
+ .scope-table tr.total .price-cell .pp { border-style: solid; background: rgba(255,255,255,.12); color: #fff; font-size: 1rem; }
+ .scope-markets {
+   margin-top: 24px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+   color: #cbd5e1; font-size: .82rem;
+ }
+ .scope-markets .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #93c5fd; font-weight: 700; }
+ .scope-markets .country-pick {
+   display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+   border-radius: 14px; background: rgba(255,255,255,.06);
+   border: 1px solid rgba(255,255,255,.15); font-weight: 600;
+ }
+ @media (max-width: 720px) {
+   .scope-picker { padding: 22px 18px; }
+   .scope-table .price-cell { width: auto; }
+ }
+
+ /* Scope details (collapsible "Dodatkowe ustalenia" under pricing table) */
+ .scope-details {
+   background: #fff;
+   border: 1px solid var(--line);
+   border-radius: 12px;
+   margin-top: -32px;
+   margin-bottom: 56px;
+   overflow: hidden;
+ }
+ .scope-details summary {
+   list-style: none;
+   cursor: pointer;
+   padding: 18px 28px;
+   font-weight: 700;
+   color: var(--ink);
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   font-size: 1rem;
+   background: var(--bg);
+   transition: background .15s;
+ }
+ .scope-details summary:hover { background: #eff6ff; }
+ .scope-details summary::-webkit-details-marker { display: none; }
+ .scope-details summary::after {
+   content: "▾";
+   font-size: 1rem;
+   color: var(--accent);
+   transition: transform .2s;
+ }
+ .scope-details[open] summary::after { transform: rotate(180deg); }
+ .scope-details summary .badge {
+   display: inline-block;
+   background: var(--accent-soft);
+   color: var(--accent);
+   padding: 3px 10px;
+   border-radius: 12px;
+   font-size: .7rem;
+   font-weight: 700;
+   text-transform: uppercase;
+   letter-spacing: .04em;
+   margin-left: 10px;
+ }
+ .scope-details .sd-body { padding: 24px 28px 28px; }
+ .scope-details .sd-body h3 {
+   margin: 24px 0 8px;
+   font-size: 1rem;
+   color: var(--ink);
+   border-left: 3px solid var(--accent);
+   padding-left: 10px;
+ }
+ .scope-details .sd-body h3:first-child { margin-top: 0; }
+ .scope-details .sd-body p, .scope-details .sd-body ul { font-size: .9rem; color: var(--muted); line-height: 1.65; margin: 8px 0; }
+ .scope-details .sd-body ul { padding-left: 20px; }
+ .scope-details .sd-body li { margin-bottom: 4px; }
+ .scope-details .sd-body .who {
+   font-size: .78rem;
+   color: var(--soft);
+   font-style: italic;
+   margin-top: 4px;
+ }
+ .scope-details .sd-body .who b { color: var(--ink); font-style: normal; }
+ .scope-details .sd-body .example-block {
+   background: var(--bg);
+   border-left: 3px solid var(--soft);
+   padding: 10px 14px;
+   border-radius: 0 6px 6px 0;
+   margin: 8px 0;
+   font-size: .85rem;
+   color: var(--ink);
+ }
+ .scope-details .options-grid {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 14px;
+   margin: 12px 0;
+ }
+ .scope-details .opt-card {
+   background: var(--bg);
+   border: 1px solid var(--line);
+   border-radius: 8px;
+   padding: 14px 16px;
+ }
+ .scope-details .opt-card.recommended { border-color: var(--ok); background: #ecfdf5; }
+ .scope-details .opt-card h4 {
+   margin: 0 0 6px;
+   font-size: .85rem;
+   color: var(--ink);
+   display: flex;
+   align-items: center;
+   gap: 8px;
+ }
+ .scope-details .opt-card.recommended h4::after {
+   content: "REKOMENDOWANE";
+   background: var(--ok);
+   color: #fff;
+   font-size: .56rem;
+   font-weight: 700;
+   padding: 2px 7px;
+   border-radius: 8px;
+   letter-spacing: .04em;
+ }
+ .scope-details .opt-card .plus { color: #065f46; font-size: .82rem; margin: 6px 0; }
+ .scope-details .opt-card .minus { color: #92400e; font-size: .82rem; margin: 6px 0; }
+ .scope-details .conclusion {
+   margin-top: 20px;
+   padding: 14px 18px;
+   background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+   border-left: 4px solid var(--accent);
+   border-radius: 0 8px 8px 0;
+   font-size: .88rem;
+   color: #1e3a5f;
+ }
+ .scope-details .conclusion b { color: #1e40af; }
+ @media (max-width: 720px) {
+   .scope-details .options-grid { grid-template-columns: 1fr; }
+ }
+
+ /* Country pills mock */
+ .pills-mock {
+ display: flex;
+ gap: 8px;
+ flex-wrap: wrap;
+ background: var(--bg);
+ padding: 14px 18px;
+ border-radius: 10px;
+ border: 1px solid var(--line);
+ margin: 18px 0 6px;
+ }
+ .pills-mock .pill {
+ padding: 8px 18px;
+ border-radius: 22px;
+ border: 1.5px solid var(--line);
+ background: #fff;
+ font-size: .85rem;
+ font-weight: 600;
+ color: var(--soft);
+ letter-spacing: .02em;
+ }
+ .pills-mock .pill.active {
+ background: var(--accent);
+ color: #fff;
+ border-color: var(--accent);
+ box-shadow: 0 4px 12px rgba(37,99,235,.25);
+ }
+ .pills-mock .hint {
+ margin-left: auto;
+ align-self: center;
+ font-size: .72rem;
+ color: var(--soft);
+ font-style: italic;
+ }
+
+ /* Footer */
+ .footer {
+ margin-top: 64px;
+ padding-top: 32px;
+ border-top: 1px solid var(--line);
+ text-align: center;
+ color: var(--soft);
+ font-size: .82rem;
+ }
+
+ /* Print */
+ @media print {
+ body { background: #fff; }
+ .doc-header { background: #0f2942 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+ .block, .tabs-overview { page-break-inside: avoid; }
+ }
+
+ @media (max-width: 720px) {
+ .block-grid { grid-template-columns: 1fr; }
+ .meta-row { flex-direction: column; gap: 14px; }
+ .doc-header h1 { font-size: 1.6rem; }
+ }
+</style>
+</head>
+<body>
+<div class="container">
+
+ <!-- ─── HEADER ─────────────────────────────────────────────── -->
+ <div class="doc-header">
+ <div class="eyebrow">Oferta · Dashboard analityczny</div>
+ <p>Interaktywny dashboard do analizy rynku Amazon w Europie gotowy do otwierania w przeglądarce, bez logowania, bez serwera.</p>
+ <div class="meta-row">
+ <div>Format<b>Pojedynczy plik HTML</b></div>
+ <div>Hosting<b>GitHub Pages (publiczny link)</b></div>
+ <div>Rynki<b>DE · IT · FR · ES</b></div>
+ <div>Źródło danych<b>H10 X-Ray + H10 sales charts</b></div>
+ </div>
+ </div>
+
+ <!-- ─── INTRO ─────────────────────────────────────────────── -->
+ <div class="intro">
+ <h2>O dokumencie</h2>
+ <p>Poniżej znajdziesz <b>pełną strukturę dashboardu</b> wszystkie planowane taby (Top Line, Market Structure, Reviews VOC, Marketing Deep-Dive, opcjonalnie Creative Briefs) wraz z opisem każdej sekcji,
+ jej zawartości oraz <b>uzasadnienia biznesowego dlaczego dany tab jest istotny i co dzięki niemu zyskujesz</b>.</p>
+ <div class="disclaimer">
+ <b>⚠ Screenshoty są przykładowe</b> pochodzą z innych dashboardów (np. analiza fruit fly traps na rynku US),
+ mają ilustrować <b>wygląd i układ wizualny</b>, nie konkretne liczby. Wartości na zrzutach (przychody, marki, %, opinie) nie odzwierciedlają Twojej kategorii ani rynków.
+ Twój dashboard będzie miał <b>realne dane</b> z DE / IT / FR / ES i marek dermokosmetycznych.
+ </div>
+ <div class="disclaimer" style="background:#eff6ff;border-color:#93c5fd;border-left-color:var(--accent);color:#1e3a5f">
+ <b>📊 Metodologia danych:</b> bazą jest <b>snapshot z ostatnich 30 dni</b> z Helium 10 X-Ray (ASIN-y, ceny, marki, sprzedaż 30-dniowa).
+ Projekcja roczna (12M) liczona jest poprzez ekstrapolację na podstawie <b>krzywych sezonowości z H10 sales charts dla bestsellerów kategorii</b>.
+ <b>Założenie:</b> sezonowość całej kategorii jest taka sama jak u bestsellerów (z naturalnymi wariacjami per kraj każdy rynek ma swoją krzywą).
+ Dzięki temu projekcja 12M jest <b>bliższa rzeczywistości niż prosta multiplikacja 30d × 12</b> (która nie uwzględnia szczytów ani dołków sezonowych).
+ </div>
+ </div>
+
+ <!-- ─── TAB OVERVIEW ─────────────────────────────────────────────── -->
+ <div class="tabs-overview">
+ <h2>Struktura dashboardu</h2>
+ <p class="lead">Każdy tab to oddzielny widok z własnymi wykresami i tabelami. Przełączanie odbywa się jednym kliknięciem.</p>
+ <div class="tab-list">
+ <div class="tab-item">
+ <div class="tab-num">1</div>
+ <div>
+ <span class="tab-name">Top Line</span><span class="tab-pill">Niżej opisany</span>
+ <div class="tab-desc">Ogólny obraz rynku KPI, podział na kraje, ranking marek, sezonowość.</div>
+ </div>
+ </div>
+ <div class="tab-item">
+ <div class="tab-num">2</div>
+ <div>
+ <span class="tab-name">Market Structure</span><span class="tab-pill">Niżej opisany</span>
+ <div class="tab-desc">Per-rynek deep-dive pills z krajami, dla każdego: udział marek (2 pie) + tabela marek + TOP 20 produktów.</div>
+ </div>
+ </div>
+ <div class="tab-item">
+ <div class="tab-num">3</div>
+ <div>
+ <span class="tab-name">Reviews VOC</span><span class="tab-pill">Niżej opisany</span>
+ <div class="tab-desc">Voice-of-Customer głos klienta z opinii Amazon. Per-kraj: profil klienta, scenariusze użycia, negatywy + strategia, pozytywy, motywacje, oczekiwania.</div>
+ </div>
+ </div>
+ <div class="tab-item">
+ <div class="tab-num">4</div>
+ <div>
+ <span class="tab-name">Marketing Deep-Dive</span><span class="tab-pill">Niżej opisany</span>
+ <div class="tab-desc">Per-kraj analiza TOP konkurentów: claims matrix, gap analysis, whitespace, rekomendacje. <b>Wymaga listy konkurentów (ASIN-y) od Ciebie.</b></div>
+ </div>
+ </div>
+ <div class="tab-item">
+ <div class="tab-num">5</div>
+ <div>
+ <span class="tab-name">Creative Briefs · A+ Content</span><span class="tab-pill" style="background:#fef3c7;color:#92400e">Proponowany</span>
+ <div class="tab-desc">Gotowe briefy dla grafika i fotografa: co pokazać na hero image, w jakiej kolejności, jakie moduły A+ content przygotować. Wnioski z VOC + Whitespace claims.</div>
+ </div>
+ </div>
+ <div class="tab-item coming">
+ <div class="tab-num">6+</div>
+ <div>
+ <span class="tab-name">Dodatkowe taby</span><span class="tab-pill">Do ustalenia</span>
+ <div class="tab-desc">Możemy dodać dowolną liczbę tabów dopasowanych do Twoich potrzeb.</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- ─── SCOPE PICKER / PRICING TABLE ─────────────────────────────────────────────── -->
+ <div class="scope-picker">
+   <h2>Wybierz zakres i wyceń</h2>
+   <p class="lead">Każdy tab to <b>osobny moduł</b>. Wybierz, które chcesz włączyć i ile rynków pokryć (1-4 z DE / IT / FR / ES). Wycena jest modułowa, suma jest sumą wybranych pozycji.</p>
+
+   <table class="scope-table">
+     <thead>
+       <tr>
+         <th>#</th>
+         <th>Moduł</th>
+         <th>Skala</th>
+         <th style="text-align:right">Cena</th>
+       </tr>
+     </thead>
+     <tbody>
+       <tr>
+         <td class="num">1</td>
+         <td>
+           <div class="tab-name">Top Line</div>
+           <div class="tab-blurb">KPI, marketplace ranking, brand share, sezonowość. Zbiorczy widok wszystkich wybranych rynków. <i>Nie wymaga segmentacji — patrzymy na całą kategorię.</i></div>
+         </td>
+         <td><span class="scale-pill">Flat (wszystkie rynki razem)</span></td>
+         <td class="price-cell"><span class="pp">200 PLN<span class="pp-note">jednorazowo · zakłada 2-3 keywordy od zlecającego</span></span></td>
+       </tr>
+       <tr>
+         <td class="num">2</td>
+         <td>
+           <div class="tab-name">Market Structure</div>
+           <div class="tab-blurb">Per kraj: pies marek (units + revenue), brand summary, TOP 20 ASIN-ów.</div>
+         </td>
+         <td><span class="scale-pill per">Per rynek</span></td>
+         <td class="price-cell"><span class="pp">150 PLN<span class="pp-note">× liczba rynków · zakłada segmentację po stronie zlecającego</span></span></td>
+       </tr>
+       <tr>
+         <td class="num">3</td>
+         <td>
+           <div class="tab-name">Reviews VOC</div>
+           <div class="tab-blurb">Per kraj: 500-2000 opinii, pełen rozkład sentymentu + strategia.</div>
+         </td>
+         <td><span class="scale-pill per">Per rynek</span></td>
+         <td class="price-cell"><span class="pp">150 PLN<span class="pp-note">× liczba rynków</span></span></td>
+       </tr>
+       <tr>
+         <td class="num">4</td>
+         <td>
+           <div class="tab-name">Marketing Deep-Dive</div>
+           <div class="tab-blurb">Per kraj: 10-20 listingów konkurentów (od Ciebie), claims matrix, VOC gap, rekomendacje.</div>
+         </td>
+         <td><span class="scale-pill per">Per rynek</span></td>
+         <td class="price-cell"><span class="pp">100 PLN<span class="pp-note">× liczba rynków</span></span></td>
+       </tr>
+       <tr class="optional">
+         <td class="num">5</td>
+         <td>
+           <div class="tab-name">Creative Briefs</div>
+           <div class="tab-blurb">Briefy dla designera / fotografa / A+ content na podstawie VOC + MDD. Most między analizą a wykonaniem.</div>
+         </td>
+         <td><span class="scale-pill per">Per rynek lub flat</span></td>
+         <td class="price-cell"><span class="pp">do uzgodnienia<span class="pp-note">zakres do ustalenia</span></span></td>
+       </tr>
+       <tr class="total">
+         <td colspan="3"><span class="tab-name">Razem</span><div class="tab-blurb" style="color:#cbd5e1">Wycena finalna = suma wybranych modułów × liczba rynków (gdzie dotyczy).</div></td>
+         <td class="price-cell"><span class="pp">___ PLN</span></td>
+       </tr>
+     </tbody>
+   </table>
+
+   <div class="scope-markets">
+     <span class="label">Dostępne rynki:</span>
+     <span class="country-pick">🇩🇪 DE</span>
+     <span class="country-pick">🇮🇹 IT</span>
+     <span class="country-pick">🇫🇷 FR</span>
+     <span class="country-pick">🇪🇸 ES</span>
+     <span style="margin-left:auto;font-style:italic;color:#94a3b8;font-size:.78rem">Wybierz dowolne 1-4 z powyższych dla modułów per-kraj.</span>
+   </div>
+ </div>
+
+ <!-- ─── SCOPE DETAILS (collapsible) ─────────────────────────────────────────────── -->
+ <details class="scope-details">
+   <summary>
+     <span>📋 Dodatkowe ustalenia <span class="badge">Co wpływa na cenę</span></span>
+   </summary>
+   <div class="sd-body">
+     <p>Cena jest modułowa, ale finalna wycena zależy od kilku decyzji podjętych zawczasu.
+        Poniższe punkty <b>jasno definiują podział pracy</b> pomiędzy zlecającym a nami — i wprost wpływają na koszt całości.</p>
+
+     <h3>1. Słowa kluczowe (keywords) 2-3 frazy per rynek</h3>
+     <p>Dla każdego rynku potrzebujemy <b>2-3 słów kluczowych opisujących produkt</b>,
+        na podstawie których zbieramy dane konkurentów (Helium 10 X-Ray). Frazy muszą być jak najbliższe Twojemu produktowi
+        — od ich trafności zależy jakość całej dalszej analizy.</p>
+     <p class="who"><b>Kto przygotowuje:</b> Ty (znasz, jak klienci szukają produktu) <b>lub</b> my (na podstawie listingu i kategorii — wymaga dodatkowej pracy researchowej) <b>lub hybrydowo</b> my dostarczamy propozycję keywordów, Ty je weryfikujesz / korygujesz przed startem. <i>Najpraktyczniejsze podejście.</i></p>
+
+     <h3>2. Lista bezpośrednich konkurentów ~15 ASIN-ów per rynek</h3>
+     <p>Dla Marketing Deep-Dive (Tab 4) potrzebujemy <b>listy ASIN-ów konkurentów</b>. Mamy dwa scenariusze:</p>
+     <ul>
+       <li><b>Auto-pick z X-Ray top 15</b> — <b style="color:#16a34a">z doświadczenia to nasza sugerowana opcja</b>: szybko, tanio, top 15 zwykle pokrywa ~70-80% przychodów kategorii i jest reprezentatywne.</li>
+       <li><b>Ręczna lista</b> — precyzyjniejsza, ale wymaga selekcji ASIN po ASIN-ie. Sensowna, gdy masz konkretne marki do śledzenia, których X-Ray mógłby nie pokazać w top 15.</li>
+     </ul>
+     <p>Ważne: <b>konkurenci mogą być różni dla każdego rynku</b> top sprzedawca w DE nie musi być obecny w IT czy FR.</p>
+     <p class="who"><b>Kto przygotowuje:</b> Ty (jeśli znasz konkurencję) <b>lub</b> my (czasochłonne wymaga przejrzenia każdego ASIN-a i weryfikacji co faktycznie oferuje).</p>
+
+     <h3>3. Segmentacja kategorii czy produkt dzieli się na podsegmenty?</h3>
+     <p>Niektóre kategorie mają <b>wewnętrzne podsegmenty</b>, których nie da się analizować razem bez zatarcia kluczowych informacji.</p>
+     <div class="example-block">
+       <b>Przykład pułapki na muszki owocówki:</b>
+       <ul>
+         <li><b>Wabikowe (Lure)</b> przyciągają zapachem; klient chce „nietoksyczne i ładne"</li>
+         <li><b>Elektryczne (Electric)</b> UV + plug-in; klient chce „cichy i bezpieczny dla dzieci"</li>
+       </ul>
+       Dwa różne produkty z różnymi pain pointami analiza zbiorcza zatarłaby te różnice.
+     </div>
+     <p>W Twojej kategorii podobny podział może istnieć np. po <b>materiale</b>, <b>sposobie użycia</b> albo <b>kontekście zastosowania</b> u końcowego użytkownika.</p>
+     <p class="who"><b>Wyzwanie:</b> segmentację robi się <b>ręcznie ASIN po ASIN-ie</b>, a ASIN-y są różne per rynek (zestaw z DE niekoniecznie pokrywa się z IT/FR/ES). Każdy ASIN wymaga weryfikacji (tytuł, zdjęcia, bullet pointy).</p>
+     <p class="who"><b>Kto robi:</b> my (mamy workflow), Ty (znasz produkt) lub <b>wspólnie</b> Ty podajesz kryteria, my robimy klasyfikację.</p>
+     <p class="who" style="background:#eff6ff;border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-style:normal;color:#1e3a5f"><b>💡 Wariant zdalny:</b> możemy udostępnić Ci pliki X-Ray dla każdego rynku przez <b>Google Drive</b>. Otagujesz ASIN-y w odpowiedniej kolumnie segmentu zdalnie (jak w arkuszu kalkulacyjnym), a my po Twoim oznaczeniu przeładujemy dane do dashboardu. Brak ping-pongu mailowego, pełen ślad zmian.</p>
+
+     <h3>4. Jak zawęzić zakres analizy ile ASIN-ów segmentujemy?</h3>
+     <p>Nie musimy analizować wszystkich kilkudziesięciu ASIN-ów z każdego rynku. <b>Mamy dwa pragmatyczne podejścia</b>, które redukują czasochłonność i koszt:</p>
+
+     <div class="options-grid">
+       <div class="opt-card">
+         <h4>Opcja A Filtr revenue</h4>
+         <p>Bierzemy tylko ASIN-y, które generują <b>powyżej ustalonej kwoty miesięcznej/rocznej</b> (np. „&gt; 5 000 €/mc 30-dniowej sprzedaży"). Mniejsi gracze pomijani.</p>
+         <p class="plus">✓ Pracujesz tylko z liczącą się konkurencją</p>
+         <p class="minus">✗ Tracisz wgląd w „rising stars" rosnących szybko, ale jeszcze poniżej progu</p>
+       </div>
+       <div class="opt-card recommended">
+         <h4>Opcja B Top 15 per rynek</h4>
+         <p>Z góry zakładamy: pracujemy na <b>15 najlepiej sprzedających się ASIN-ach na każdym rynku</b> (4 × 15 = 60 ASIN-ów do kategoryzacji łącznie).</p>
+         <p class="plus">✓ Najszybsze i najtańsze podejście wolumen stały, cena przewidywalna</p>
+         <p class="plus">✓ Top 15 to zwykle ~70-80% przychodów kategorii (Pareto)</p>
+         <p class="minus">✗ Nie zobaczysz long tail</p>
+       </div>
+     </div>
+
+     <div class="conclusion">
+       <b>Rekomendacja:</b> dla pierwszej iteracji <b>Opcja B (top 15 per rynek)</b> to zwykle najlepszy balans cena/wartość. Jeśli analiza wykaże ciekawe wnioski, można w drugiej rundzie rozszerzyć zakres (np. do top 30 lub dodać próg revenue dla long tail).
+     </div>
+
+     <div class="conclusion" style="background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);border-left-color:#f59e0b;color:#78350f">
+       <b>Podsumowanie:</b> finalna cena = (liczba modułów × liczba rynków) + <b>koszt przygotowania</b> (punkty 1-3).
+       Im więcej przygotujesz po swojej stronie, tym taniej. Im więcej ma być po naszej stronie, tym dłużej trwa research i wyższa wycena.
+     </div>
+   </div>
+ </details>
+
+ <!-- ─── TAB 1: TOP LINE ─────────────────────────────────────────────── -->
+ <div class="tab-section">
+ <h2>Tab 1 Top Line</h2>
+ <p class="sub">Pierwszy widok, który zobaczysz. Pokazuje <b>całość rynku w jednym rzucie oka</b> od ogółu (KPI) do szczegółu (sezonowość).</p>
+
+ <div class="why-tab">
+ <h3>🎯 Dlaczego ten tab jest ważny</h3>
+ <p>Top Line to <b>30-sekundowy executive view</b>. Bez niego nie wiecie od czego zacząć analizę. To kompas: pokazuje gdzie są pieniądze i gdzie jest sezon.</p>
+ <div class="why-grid">
+ <div>
+ <h4>Co zyskujesz</h4>
+ <p>Natychmiastową odpowiedź na pytania: <b>który rynek jest największy?</b>, <b>która marka dominuje całościowo?</b>, <b>kiedy planować zapasy.</b></p>
+ </div>
+ <div>
+ <h4>Bez tego tabu</h4>
+ <p>Wchodzisz w analizę „od dołu" zaczynasz od pojedynczych ASIN-ów bez kontekstu, podejmujesz decyzje budżetowe bez znajomości sezonowości, marnujesz stock w dołkach i tracisz sprzedaż w peakach.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- BLOCK 1 -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">1</div>
+ <h3>Nagłówek z kluczowymi wskaźnikami (KPI) + analiza tekstowa</h3>
+ </div>
+ <div class="what">Trzy duże karty na górze + dwie rozwijane sekcje z opisem</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co zawiera</h4>
+ <ul>
+ <li><b>Total 12M Revenue</b> łączny przychód za 12 miesięcy w EUR (z podziałem na segmenty produktowe)</li>
+ <li><b>Total 12M Units Sold</b> łączna liczba sprzedanych sztuk we wszystkich segmentach</li>
+ <li><b>Liczba rynków</b> objętych analizą (np. 4: DE, FR, IT, ES)</li>
+ <li><b>Podsumowanie kluczowe wnioski</b> (rozwijane) narracyjny opis najważniejszych obserwacji</li>
+ <li><b>Słowa kluczowe użyte w analizie</b> (rozwijane) lista keywordów z H10 X-Ray, na których oparta jest analiza</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Widzisz <b>jak duży jest rynek</b>, <b>ile rynków</b> badamy i możesz rozwinąć podsumowanie, by zrozumieć kontekst.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-01.png" alt="KPI row + rozwijane sekcje + Revenue/Unit Share charts" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Nagłówek + KPI</div>
+ <div class="placeholder-fname" style="display:none">screen-01.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 2 -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">2</div>
+ <h3>Przychody i udziały według rynku (wykres słupkowy + kołowy)</h3>
+ </div>
+ <div class="what">Dwa wykresy obok siebie łączna sprzedaż w € na rynek + udział jednostkowy</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li><b>Wykres słupkowy</b>: 12M przychodów w EUR dla każdego rynku (DE, IT, FR, ES) natychmiast widać, który rynek jest największy</li>
+ <li><b>Wykres kołowy</b>: procentowy udział każdego rynku w łącznej liczbie sprzedanych sztuk</li>
+ <li>Kolory rynków są spójne na całym dashboardzie łatwo śledzić DE/IT/FR/ES w każdym wykresie</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Pozwala szybko ocenić, <b>gdzie marka ma największe pole do wzrostu</b> i czy budżet marketingowy jest dobrze rozłożony między rynkami.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-02.png" alt="Revenue by Marketplace bar + Unit Share donut">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Revenue / Unit Share by Marketplace</div>
+ <div class="placeholder-fname" style="display:none">screen-02.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 3 -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">3</div>
+ <h3>Szczegółowa tabela: sztuki i przychody na rynek (12M)</h3>
+ </div>
+ <div class="what">Dane liczbowe pod wykresami każdy rynek w osobnym wierszu</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Kolumny tabeli</h4>
+ <ul>
+ <li><b>Marketplace</b></li>
+ <li><b>Currency</b> (waluta lokalna)</li>
+ <li><b>30-day Units</b> sztuki z ostatnich 30 dni (raw z H10)</li>
+ <li><b>Multiplier</b> mnożnik użyty do projekcji 12M (np. ×12)</li>
+ <li><b>12M Units (Est.)</b> estymata rocznej sprzedaży w sztukach</li>
+ <li><b>12M Revenue (€)</b> estymata rocznego przychodu</li>
+ <li><b>Share</b> udział rynku w łącznej sprzedaży kategorii</li>
+ <li>Wiersz <b>Total</b> na dole z sumą</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Metodologia</h4>
+ <p>Dane <b>30-day</b> pochodzą bezpośrednio z exportu H10 X-Ray. <b>12M projection</b> = 30-day × 12 (uproszczona metoda topline, działa dobrze dla rynków w stałym trendzie).
+ Dla dashboardów szczegółowych dostępna jest też metoda <b>sezonowa</b> (uwzględnia indeks miesiąca z historii sprzedaży).</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-03.png" alt="Units & Revenue by Marketplace table">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Tabela Units & Revenue by Marketplace</div>
+ <div class="placeholder-fname" style="display:none">screen-03.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 4 -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">4</div>
+ <h3>Udział marek (Brand Share) Revenue + Units</h3>
+ </div>
+ <div class="what">Dwa wykresy kołowe obok siebie TOP marki według przychodów i według sztuk</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li><b>Pie chart #1 Brand Share by Revenue</b>: udział TOP marek w łącznych przychodach (np. La Roche-Posay 22.9%, CeraVe 9.3%, …)</li>
+ <li><b>Pie chart #2 Brand Share by Units</b>: ten sam ranking, ale liczony liczbą sztuk (różnica pokazuje markę „dużej liczby tanich produktów" vs „premium")</li>
+ <li>Top marki</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Pozwala zobaczyć <b>poziom koncentracji rynku</b> czy dominują 2-3 marki, czy rynek jest rozproszony. Porównanie revenue vs units ujawnia marki <b>premium</b> (wysoki revenue share, niski units share) i <b>masowe</b> (odwrotnie).</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-04.png" alt="Brand Share by Revenue + Units pies">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Brand Share by Revenue & Units</div>
+ <div class="placeholder-fname" style="display:none">screen-04.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 5 -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">5</div>
+ <h3>Heatmapa: Przychody marek na poszczególnych rynkach (12M €)</h3>
+ </div>
+ <div class="what">Tabela TOP 10 marek × 4 rynki, kolory pokazują dominację</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li>Wiersze = TOP 10 marek po łącznym przychodzie</li>
+ <li>Kolumny = 4 rynki (DE, IT, FR, ES) + kolumna <b>Total</b></li>
+ <li>Każda komórka = 12M revenue marki na danym rynku w EUR</li>
+ <li><b>Ciemnozielone komórki</b> = marka dominuje na tym rynku (top revenue contributor); jasne komórki = obecność niewielka</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Jeden z najmocniejszych wykresów dashboardu. Klient widzi <b>na którym rynku która marka jest silna</b>, gdzie ma <b>białe plamy</b> (puste komórki = brak sprzedaży) i gdzie warto zainwestować w lokalizację oferty.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-05.png" alt="Revenue by Brand & Marketplace heatmap">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Revenue by Brand & Marketplace</div>
+ <div class="placeholder-fname" style="display:none">screen-05.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 6 -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">6</div>
+ <h3>Heatmapa: Sztuki sprzedane przez marki na rynkach (12M)</h3>
+ </div>
+ <div class="what">Bliźniacza tabela do powyższej, ale w sztukach zamiast €</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li>Ten sam układ co wyżej, ale wartości w <b>sztukach</b> (12M units)</li>
+ <li>Porównując oba widoki na raz, widać <b>średnią cenę produktu marki</b> na rynku gdy ranga marki różni się między tabelami, oznacza inny poziom cenowy</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Pozwala zrozumieć <b>strategię cenową konkurencji</b>. Marka z wysokimi sztukami i niskim revenue gra ceną; marka z odwrotnym profilem gra premium positioning.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-06.png" alt="Units by Brand & Marketplace heatmap">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Units by Brand & Marketplace</div>
+ <div class="placeholder-fname" style="display:none">screen-06.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 7 (NEW SEASONALITY) -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">7</div>
+ <h3>Sezonowość rynku (Total Market Seasonality) 12M</h3>
+ </div>
+ <div class="what">Cztery wskaźniki KPI + wykres słupkowy 12 miesięcy z kolorami sygnalizatora</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li><b>4 karty KPI</b>: Peak Month (najlepszy miesiąc, np. Oct 2.02), Trough Month (najsłabszy, np. Mar 0.36), Peak/Avg ratio, Peak/Trough ratio</li>
+ <li><b>Wykres słupkowy</b>: indeks sezonowości każdego miesiąca (1.0 = średni miesiąc; 2.0 = dwukrotność średniej; 0.1 = 10% średniej)</li>
+ <li>Kolory <b>sygnalizatora</b>: zielony = miesiąc powyżej średniej, pomarańczowy = zbliżony do średniej, czerwony = poniżej</li>
+ <li>Krzywa liczona z <b>własnych plików sprzedażowych</b> (sales-data, ~365 dni na ASIN) dla każdego rynku osobno</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Krytyczna informacja do <b>planowania zapasów, kampanii reklamowych i budżetu</b>. Wiedząc, że szczyt to październik (2.02×), klient z wyprzedzeniem zwiększa stock i inwestycje w PPC; w marcu (0.36×) wstrzymuje wydatki i nie obciąża magazynu.</p>
+ </div>
+ </div>
+
+ <div class="value-strip">
+ <b>Przykład odczytu:</b> W tym rynku październik to <b>5,57×</b> więcej sprzedaży niż marzec.
+ Brak uwzględnienia sezonowości w planowaniu = ryzyko <b>out-of-stock w peaku</b> lub <b>nadmiernego zapasu w dołku</b>.
+ </div>
+
+ <div class="shot">
+ <img src="screen-07.png" alt="Total Market Seasonality bar chart">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Sezonowość rynku</div>
+ <div class="placeholder-fname" style="display:none">screen-07.png</div>
+ </div>
+ </div>
+ </div>
+
+ <!-- ─── TAB 2: MARKET STRUCTURE ─────────────────────────────────────────────── -->
+ <div class="tab-section">
+ <h2>Tab 2 Market Structure</h2>
+ <p class="sub">Drugi widok <b>analiza per kraj</b>. Pozwala zejść z poziomu „cały rynek EU" do <b>jednego konkretnego rynku</b> i zobaczyć, jak wygląda jego struktura: kto sprzedaje, co sprzedaje, ile zarabia.</p>
+
+ <div class="why-tab">
+ <h3>🎯 Dlaczego ten tab jest ważny</h3>
+ <p>Każdy z 4 rynków (DE, IT, FR, ES) ma <b>własną dynamikę konkurencyjną</b> inna marka dominuje w DE, inna w FR, inny poziom cen, inna głębokość portfela. Decyzje cenowe i marketingowe muszą być <b>per rynek</b>, nie uśrednione.</p>
+ <div class="why-grid">
+ <div>
+ <h4>Co zyskujesz</h4>
+ <p>Mapę konkurencji <b>per kraj</b>: kogo gonić w DE, gdzie masz białe plamy w FR, którego konkurenta atakować na ES. Top-20 ASIN-ów to gotowa lista <b>listingów do skopiowania lub pobicia</b>.</p>
+ </div>
+ <div>
+ <h4>Bez tego tabu</h4>
+ <p>Generyczne decyzje („wchodzimy w segment premium") nie pasują do żadnego rynku bo Niemcy mogą być premium-driven, a Włochy price-driven. Tracisz budżet na strategię, która nie ma zaczepienia na rynku, gdzie ją wdrażasz.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- COUNTRY PILLS EXPLAINER -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">⚲</div>
+ <h3>Nawigacja: pills z krajami</h3>
+ </div>
+ <div class="what">Jeden zestaw przycisków u góry tabu, wybór rynku przełącza wszystkie wykresy pod spodem</div>
+
+ <div class="block-grid single">
+ <div class="block-col">
+ <p>Klikasz nazwę kraju, a cały panel pod spodem (pies, brand summary, top ASIN-y) odświeża się dla tego rynku.
+ <b>Bez przeładowania strony</b>, bez wąskich gardeł, przełączenie jest natychmiastowe.</p>
+ </div>
+ </div>
+
+ <div class="pills-mock">
+ <span class="pill active">🇩🇪 DE</span>
+ <span class="pill">🇮🇹 IT</span>
+ <span class="pill">🇫🇷 FR</span>
+ <span class="pill">🇪🇸 ES</span>
+ <span class="hint">↑ tak będą wyglądać pills · podświetlony = aktualnie wybrany rynek</span>
+ </div>
+
+ <div class="value-strip" style="margin-top:18px">
+ <b>Dlaczego per-kraj, a nie wszystko razem?</b> Każdy rynek ma <b>inną dominującą markę</b>, inne preferencje cenowe i inny poziom konkurencji.
+ Decyzje o lokalizacji listingu, doborze cen czy launchu nowego produktu podejmuje się <b>per rynek</b> i dashboard ma to ułatwiać.
+ </div>
+ </div>
+
+ <!-- BLOCK 1 2x PIE per country -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">1</div>
+ <h3>Udział marek na rynku Units + Revenue (2 pie charty)</h3>
+ </div>
+ <div class="what">Dwa wykresy kołowe obok siebie TOP marki danego kraju, według sztuk i według przychodów</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li><b>Brand Share Units (12M)</b>: udział marek w sprzedaży <i>sztukowej</i> na wybranym rynku</li>
+ <li><b>Brand Share Revenue (12M)</b>: udział marek w przychodach <i>w EUR</i> na tym samym rynku</li>
+ <li>Każda marka ma <b>stały kolor</b> spójny z legendą (kolor odpowiada randze marki po revenue)</li>
+ <li>Legenda zawiera dokładne liczby (np. „Ciclopoli 67,108" / „Ciclopoli €2.3M")</li>
+ <li>TOP marki + segment <b>Other</b> (pozostałe marki zbiorczo)</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Pokazuje <b>różnicę między „kto sprzedaje najwięcej sztuk" a „kto zarabia najwięcej"</b>.
+ Marka z 26% units share i 41% revenue share = silne premium positioning.
+ Marka z 23% units i 11% revenue = strategia tania i masowa.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-08.png" alt="Brand Share Units + Revenue per country (2 pies)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Brand Share Units + Revenue (2 pies, per country)</div>
+ <div class="placeholder-fname" style="display:none">screen-08.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 2 BRAND SUMMARY TABLE -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">2</div>
+ <h3>Brand Summary szczegółowa tabela marek na rynku</h3>
+ </div>
+ <div class="what">Pełna lista TOP marek dla wybranego kraju z kluczowymi metrykami</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Kolumny tabeli</h4>
+ <ul>
+ <li><b>BRAND</b> nazwa marki z <b>kolorowym badge</b> w kolorze przypisanym marce (spójnym z pie chartami powyżej)</li>
+ <li><b>UNITS 12M</b> łączna sprzedaż sztukowa marki na tym rynku</li>
+ <li><b>REVENUE 12M</b> łączny przychód marki w EUR</li>
+ <li><b>SHARE</b> udział marki w całkowitych przychodach kategorii na tym rynku</li>
+ <li><b>ASINS</b> liczba różnych produktów marki na rynku</li>
+ </ul>
+ <p style="margin-top:8px"><b>Sortowanie:</b> kliknięcie nagłówka kolumny sortuje rosnąco/malejąco.</p>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Tabela odpowiada na pytanie: <b>kim są moi konkurenci na rynku DE/IT/FR/ES i jak są zbudowani?</b>
+ Marka z 5 ASIN-ami i €13M revenue jest bardziej skoncentrowana niż marka z 50 ASIN-ami i tym samym revenue.
+ Cap top-15 chroni przed „szumem" z drobnych graczy.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-09.png" alt="Brand Summary table per country" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Brand Summary table (per country)</div>
+ <div class="placeholder-fname" style="display:none">screen-09.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 3 TOP 20 ASINs -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">3</div>
+ <h3>Top 20 ASIN-ów po przychodach (12M) najlepiej sprzedające się produkty</h3>
+ </div>
+ <div class="what">Lista 20 konkretnych produktów na wybranym rynku, z linkiem bezpośrednio do Amazon</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Kolumny tabeli</h4>
+ <ul>
+ <li><b>ASIN</b> <b>klikalny link</b> bezpośrednio do strony produktu na amazon.{de/it/fr/es}</li>
+ <li><b>BRAND</b> kolorowy badge marki (kolory spójne z pies + brand summary powyżej)</li>
+ <li><b>TITLE</b> pełny tytuł produktu (z X-Ray)</li>
+ <li><b>UNITS 12M</b> szacunkowa sprzedaż roczna produktu</li>
+ <li><b>REVENUE 12M</b> szacunkowy przychód roczny</li>
+ <li><b>REVIEWS</b> łączna liczba opinii (proxy dla zaufania klientów)</li>
+ <li><b>PRICE</b> aktualna cena listy</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>To jest <b>lista konkurentów do skopiowania lub pobicia</b>. Klient widzi top-sellery danego rynku,
+ może otworzyć ich listingi jednym kliknięciem (analiza zdjęć, bullet pointów, A+ content)
+ i zbudować strategię launchu pod konkretne ASIN-y.</p>
+ <p style="margin-top:8px"><b>Sortowanie po dowolnej kolumnie</b> np. „najwięcej reviews z cena &lt; €15" = klasa low-price-high-trust.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-10.png" alt="Top 20 ASINs per country" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Top 20 ASINs table (per country)</div>
+ <div class="placeholder-fname" style="display:none">screen-10.png</div>
+ </div>
+ </div>
+
+ <div class="value-strip" style="margin-top:8px">
+ <b>Podsumowanie Tab 2:</b> klient wybiera kraj → widzi <b>w 3 sekcjach pełen obraz konkurencji</b> na tym rynku
+ (kto, ile, w jakich produktach, w jakiej cenie). Przełączenie na inny kraj = ten sam zestaw informacji dla nowego rynku.
+ </div>
+ </div>
+
+ <!-- ─── TAB 3: REVIEWS VOC ─────────────────────────────────────────────── -->
+ <div class="tab-section">
+ <h2>Tab 3 Reviews VOC (głos klienta)</h2>
+ <p class="sub">Trzeci widok <b>analiza opinii klientów z Amazon</b>, osobno dla każdego rynku. Pokazuje co klienci kochają, czego nienawidzą, dlaczego kupują, czego oczekują i co z tym zrobić strategicznie.</p>
+
+ <div class="why-tab">
+ <h3>🎯 Dlaczego ten tab jest ważny</h3>
+ <p>Opinie klientów na Amazon to <b>największy darmowy goldmine danych</b>, jaki masz pod ręką. Klient <i>sam pisze</i>, co mu się podoba, co nie działa i czego oczekuje.</p>
+ <div class="why-grid">
+ <div>
+ <h4>Co zyskujesz</h4>
+ <p><b>R&amp;D feedback</b> (co naprawić w produkcie), <b>copy strategy</b> (co napisać w bullet'ach), <b>persony do reklam</b> (kto kupuje i po co), <b>strategiczne implikacje</b> (co zmienić w packagingu, jakie A+ moduły zbudować) wszystko z realnych głosów Twoich potencjalnych klientów.</p>
+ </div>
+ <div>
+ <h4>Bez tego tabu</h4>
+ <p>Pracujesz <b>w ciemno</b>. Listing piszesz na podstawie założeń marketingu zamiast realnych pain pointów klientów. Wchodzisz w produkt nie wiedząc, że 41% negatywnych opinii konkurencji dotyczy jednej konkretnej wady którą Ty mógłbyś łatwo wyeliminować i zrobić z tego hero claim.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- COUNTRY PILLS + NAVIGATION -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">⚲</div>
+ <h3>Nawigacja: pills z krajami + pod-zakładki tematyczne</h3>
+ </div>
+ <div class="what">Każdy rynek = osobna analiza VOC (opinie z amazon.de, amazon.it, amazon.fr, amazon.es analizowane oddzielnie)</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Dlaczego per-kraj?</h4>
+ <ul>
+ <li>Niemcy mogą skarżyć się na <b>inne aspekty</b> produktu niż Hiszpanie (np. zapach vs cena)</li>
+ <li>Pozytywy też różnią się kulturowo Włosi cenią inne benefity niż Francuzi</li>
+ <li>Strategiczne implikacje (co zmienić w listingu / produkcie) <b>muszą być lokalne</b></li>
+ <li>Analizujemy <b>opinie w lokalnym języku</b> (z tłumaczeniem na potrzeby cytatów)</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Pod-zakładki w obrębie kraju</h4>
+ <p style="margin-bottom:8px"><b>Sub-tabs:</b> <i>Customer Insights</i> (analizy) / <i>Review Browser</i> (filtrowalna lista wszystkich opinii).</p>
+ <p><b>Anchor pills</b> (kotwice do sekcji): <i>Customer Profile · Usage Scenario · Customer Sentiment · Buyers Motivation · Customer Expectations</i> klient klika i przeskakuje do interesującej go sekcji.</p>
+ </div>
+ </div>
+
+ <div class="pills-mock">
+ <span class="pill active">🇩🇪 DE</span>
+ <span class="pill">🇮🇹 IT</span>
+ <span class="pill">🇫🇷 FR</span>
+ <span class="pill">🇪🇸 ES</span>
+ <span class="hint">↑ wybór kraju przełącza CAŁY zestaw analiz VOC poniżej</span>
+ </div>
+
+ <div class="value-strip" style="margin-top:18px">
+ <b>Skąd biorą się dane?</b> Scrapujemy opinie z Amazon (top-rated produkty na rynku) → AI (Gemini / Claude) tagguje
+ każdą recenzję pod kątem tematu, sentymentu i scenariusza użycia → wyniki agregujemy w sekcje pod spodem.
+ Typowy zakres: <b>500-2000 opinii na rynek</b>, kategoryzowane do 5-8 negatywnych i 5-8 pozytywnych tematów.
+ </div>
+ </div>
+
+ <!-- BLOCK 1 KPI + STAR DISTRIBUTION -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">1</div>
+ <h3>Nagłówek VOC KPI + rozkład gwiazdek</h3>
+ </div>
+ <div class="what">Cztery karty na górze + pasek z procentowym rozkładem gwiazdek</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li><b>Total Reviews</b> łączna liczba przeanalizowanych opinii</li>
+ <li><b>Sentiment Ratio</b> (POS:NEG) stosunek pozytywnych do negatywnych</li>
+ <li><b>Positive %</b> (4★+5★) i <b>Negative %</b> (1★–3★)</li>
+ <li><b>Star Distribution</b> pasek z procentowym udziałem każdej gwiazdki + średnia ocena</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>W kilka sekund widzisz <b>czy rynek jest „happy" czy „angry"</b>. Niska średnia (np. 1.6★) = ogromna przestrzeń
+ do różnicowania się przez jakość. Wysoka średnia (4.5★) = dojrzała kategoria, walka będzie o niuanse.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-11.png" alt="VOC header KPI + Star Distribution" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Nagłówek VOC (KPI + Star Distribution)</div>
+ <div class="placeholder-fname" style="display:none">screen-11.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 2 CUSTOMER PROFILE -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">2</div>
+ <h3>Customer Profile kim, kiedy, gdzie, co (4 wykresy słupkowe)</h3>
+ </div>
+ <div class="what">Narracyjny opis profilu kupującego + 4 bar charty: Who / When / Where / What</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li><b>Narracja</b> u góry krótki opis profilu klienta, na czym opiera się analiza i kluczowy kontekst</li>
+ <li><b>4 wykresy słupkowe</b> obok siebie:
+ <ul style="margin-top:4px">
+ <li><b>Who</b> kto kupuje (np. rodziny, single, pets owners)</li>
+ <li><b>When</b> kiedy (sezon, sytuacja życiowa)</li>
+ <li><b>Where</b> gdzie używa (kuchnia, łazienka, biuro)</li>
+ <li><b>What</b> co konkretnie chce rozwiązać</li>
+ </ul>
+ </li>
+ <li>Każdy słupek dzieli się na <b>zielony (pozytywne wzmianki)</b> i <b>czerwony (negatywne)</b> od razu widać, gdzie segment chwali, a gdzie narzeka</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Pokazuje, <b>jak klienci naprawdę używają produktu</b>, a nie jak wyobraża to sobie producent.
+ Najczęstszy scenariusz dyktuje, co pokazać jako główny hero shot na zdjęciu i w A+ content.
+ Niszowe scenariusze (np. „Office &amp; Desk Outbreaks" 4.6%) ujawniają natomiast <b>mniejsze, ale konkretne i nieobsłużone segmenty</b> — kandydatów na osobny SKU lub osobną kampanię.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-12.png" alt="Customer Profile narrative + 4 bar charts" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Customer Profile</div>
+ <div class="placeholder-fname" style="display:none">screen-12.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 3 USAGE SCENARIO -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">3</div>
+ <h3>Usage Scenario jak klient faktycznie używa produktu</h3>
+ </div>
+ <div class="what">Sortowalna tabela: scenariusz, uzasadnienie, % opinii wspominających ten scenariusz</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li><b>Usage Scenario</b> konkretny przypadek użycia (np. „Kitchen Fruit Fly Infestations", „Post-Vacation Swarms")</li>
+ <li><b>Reason</b> krótkie wyjaśnienie kontekstu (skąd ten scenariusz, co go wywołuje)</li>
+ <li><b>Percentage</b> + pasek graficzny jaki % opinii dotyczy tego scenariusza</li>
+ <li>Tabela sortowalna po każdej kolumnie</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Pokazuje, <b>jak klienci naprawdę używają produktu</b>, a nie jak wyobraża to sobie producent.
+ Najczęstszy scenariusz dyktuje, co pokazać jako główny hero shot na zdjęciu i w A+ content.
+ Niszowe scenariusze (np. „Office &amp; Desk Outbreaks" 4.6%) ujawniają natomiast <b>mniejsze, ale konkretne i nieobsłużone segmenty</b> — kandydatów na osobny SKU lub osobną kampanię.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-13.png" alt="Usage Scenario table" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Usage Scenario table</div>
+ <div class="placeholder-fname" style="display:none">screen-13.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 4 CUSTOMER SENTIMENT (NEGATIVE) -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">4</div>
+ <h3>Customer Sentiment Negatywy + strategia naprawcza</h3>
+ </div>
+ <div class="what">Streszczenie negatywnego sentymentu + tabela rozwijanych tematów + tabela rekomendacji strategicznych</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li><b>Narracja</b> u góry podsumowanie głównych źródeł frustracji</li>
+ <li><b>Negative Feedback Topics</b> tabela z tematami negatywnymi (np. „Flies Attracted But Not Trapped 41.5%", „Overpriced DIY Substitute 26.3%"). Każdy wiersz <b>rozwijany</b> kliknięcie pokazuje cytaty z opinii</li>
+ <li><b>Negative Review Insights · Strategy</b> tabela z 3 kolumnami: <i>Analysis Type</i> (badge), <i>Finding</i> (co mówi data), <i>Strategic Implication</i> (co z tym zrobić)</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>To <b>najmocniejsza sekcja oferty</b>. Każdy negatywny temat ma <b>gotową strategię naprawczą</b> od reformulacji
+ produktu, przez przebudowę listingu, po zmianę packagingu. Klient dostaje konkretną listę „to-do" do działu produktu i marketingu.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-14.png" alt="Customer Sentiment Negative Topics" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Negative Feedback Topics</div>
+ <div class="placeholder-fname" style="display:none">screen-14.png</div>
+ </div>
+
+ <div class="shot" style="margin-top:14px">
+ <img src="screen-14b.png" alt="Negative Review Insights · Strategy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Negative Review Insights · Strategy</div>
+ <div class="placeholder-fname" style="display:none">screen-14b.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 5 CUSTOMER SENTIMENT (POSITIVE) -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">5</div>
+ <h3>Customer Sentiment Pozytywy + strategia wzmacniająca</h3>
+ </div>
+ <div class="what">Tabela pozytywnych tematów + tabela strategii wzmacniających to, co już działa</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li><b>Positive Feedback Topics</b> tematy pozytywne (np. „Discreet &amp; Cute Design 41.2%", „Ease of Setup 27.5%"). Wiersze rozwijane z cytatami.</li>
+ <li><b>Positive Review Insights · Strategy</b> co zachować / wzmocnić w komunikacji marketingowej (np. „Retain discreet, attractive shapes", „Double down on no-mess messaging")</li>
+ <li>Te same kategorie analiz co przy negatywach (Aesthetic Appeal, Convenience, Safety, Service Recovery)</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Pozytywy = <b>fundament copy strategy</b>. Jeśli „cute design" napędza 41% pozytywów → to musi być w hero image i A+ content.
+ Jeśli „convenience" wygrywa nad „price" → kampanie PPC powinny celować w wygodę, nie cenę.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-15.png" alt="Customer Sentiment Positive Topics + Strategy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Positive Feedback Topics + Positive Strategy</div>
+ <div class="placeholder-fname" style="display:none">screen-15.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 6 BUYERS MOTIVATION + CUSTOMER EXPECTATIONS -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">6</div>
+ <h3>Buyers Motivation + Customer Expectations</h3>
+ </div>
+ <div class="what">Dwie sortowalne tabele: dlaczego ludzie kupują + czego niespełnionego oczekują</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Buyers Motivation</h4>
+ <ul>
+ <li>Co kierowało decyzją zakupową (np. „Eliminate Kitchen Swarms 39.4%", „Avoid Ugly Sticky Traps 19.8%", „Chemical-Free Safety 13.6%")</li>
+ <li>Sortowalna po procentach lub alfabetycznie</li>
+ <li>Pomaga zbudować <b>copy „why buy now"</b> dla różnych segmentów</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Customer Expectations (Unmet Needs)</h4>
+ <ul>
+ <li>Czego klient oczekiwał, a nie dostał (np. „Flies Fall In and Drown 36.7%", „Lasts Advertised Duration 21.5%")</li>
+ <li>Lista <b>luk między obietnicą a rzeczywistością</b></li>
+ <li>Każda pozycja to <b>roadmapa do nowej wersji produktu</b> lub zmiany pozycjonowania</li>
+ </ul>
+ </div>
+ </div>
+
+ <div class="value-strip">
+ <b>Buyers Motivation × Customer Expectations</b> = mapa rynku. Jeśli #1 motywacja to „Chemical-Free Safety" a #1 unmet need to „Lasts Advertised Duration",
+ wiadomo, że <b>safety jest fundamentem</b>, ale klient nadal czuje, że nie dostaje obiecanej trwałości to dyktuje hierarchię bullets w listingu.
+ </div>
+
+ <div class="shot">
+ <img src="screen-16.png" alt="Buyers Motivation + Customer Expectations" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Buyers Motivation + Customer Expectations</div>
+ <div class="placeholder-fname" style="display:none">screen-16.png</div>
+ </div>
+ </div>
+
+ <div class="value-strip" style="margin-top:8px">
+ <b>Podsumowanie Tab 3:</b> z jednego ekranu klient dostaje pełen obraz <b>kto kupuje, dlaczego, co działa, co nie działa
+ i co z tym zrobić</b> osobno dla każdego z 4 rynków. To zastąpi tygodnie ręcznego czytania recenzji i ankiet klientów.
+ </div>
+ </div>
+
+ <!-- ─── TAB 4: MARKETING DEEP-DIVE ─────────────────────────────────────────────── -->
+ <div class="tab-section">
+ <h2>Tab 4 Marketing Deep-Dive</h2>
+ <p class="sub">Czwarty widok <b>głęboka analiza marketingowa konkurencji per kraj</b>. Pobieramy pełne listingi top-N konkurentów (z bullet pointami i opisami), tagujemy ich <i>claims</i>, mapujemy na skargi z VOC i wyciągamy <b>konkretne rekomendacje</b> dla Twojego listingu.</p>
+
+ <div class="why-tab">
+ <h3>🎯 Dlaczego ten tab jest ważny</h3>
+ <p>Tab 4 łączy wszystko razem: <b>VOC (Tab 3) + listingi konkurencji = gotowa instrukcja</b> co dodać do swojego listingu, co usunąć, co podkreślić jako hero, a co zostawić jako parity. To różnica między „inspirujemy się konkurencją" a <b>„wiemy dokładnie czego brakuje na rynku i jak to wypełnić"</b>.</p>
+ <div class="why-grid">
+ <div>
+ <h4>Co zyskujesz</h4>
+ <p><b>Whitespace map</b> claims, których nikt nie używa, ale klient ich chce (najsilniejsze różnicowanie). <b>Saturation alert</b> claimy, które robią wszyscy, nie marnuj budżetu na pchanie ich jako hero. <b>Gotowe rekomendacje</b>: „Zrób X bo Y konkurentów nie adresuje skargi Z".</p>
+ </div>
+ <div>
+ <h4>Bez tego tabu</h4>
+ <p>Kopiujesz TOP konkurenta bezmyślnie, pisząc to samo co on. <b>Wpadasz w tłum</b> (jeśli claim jest saturated) lub <b>tracisz okazję</b> (jeśli claim jest whitespace, a Ty go nie używasz). Nie wiesz też, gdzie konkurencja <i>kłamie</i> obiecuje coś, czego klienci się skarżą, że nie dostają (= idealne miejsce na Twoją prawdomówność).</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- COUNTRY PILLS + INPUT REQUIREMENT -->
+ <div class="block" style="border-color:#f59e0b">
+ <div class="block-head">
+ <div class="block-num" style="background:#f59e0b">📋</div>
+ <h3>Co musisz dostarczyć: lista konkurentów per rynek</h3>
+ </div>
+ <div class="what">MDD jest precyzyjniejszy niż auto-pick top-15 z X-Ray, powinieneś dostarczyć listę ASIN-ów, którą Ty uważasz za prawdziwą konkurencję</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Format inputu</h4>
+ <ul>
+ <li><b>Per kraj (DE / IT / FR / ES)</b> lista 10–20 ASIN-ów konkurentów, których chcesz przeanalizować</li>
+ <li>Może być prosta lista w pliku tekstowym / Excelu</li>
+ <li>Akceptujemy zarówno bestsellery (lista TOP) jak i konkretne marki, które są dla Ciebie istotne strategicznie</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Co my robimy z listą</h4>
+ <ul>
+ <li>Ściągamy <b>pełne listingi</b> (tytuł, bullety, opis, zdjęcia) przez SP-API Catalog</li>
+ <li>Tagujemy <b>claims</b> (np. „chemical-free", „dermatologically tested", „24h hydration") regex'em wielojęzycznym</li>
+ <li>Cross-referujemy z VOC z Tab 3 gdzie konkurencja <b>obiecuje to, na co klienci się skarżą</b>?</li>
+ <li>Generujemy strategiczne rekomendacje (białe plamy, claims do skopiowania, claims do unikania)</li>
+ </ul>
+ </div>
+ </div>
+
+ <div class="pills-mock">
+ <span class="pill active">🇩🇪 DE</span>
+ <span class="pill">🇮🇹 IT</span>
+ <span class="pill">🇫🇷 FR</span>
+ <span class="pill">🇪🇸 ES</span>
+ <span class="hint">↑ osobny zestaw konkurentów per rynek (np. La Roche-Posay DE może mieć inny zestaw konkurentów niż FR)</span>
+ </div>
+ </div>
+
+ <!-- BLOCK 1 COMPETITOR OVERVIEW GRID -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">1</div>
+ <h3>Competitor Overview grid kart konkurentów</h3>
+ </div>
+ <div class="what">Klikalne karty produktów konkurencji zdjęcie hero, brand, tytuł, claims, cena, rating, BSR, 30d revenue</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co na każdej karcie</h4>
+ <ul>
+ <li><b>Hero image</b> (główne zdjęcie z Amazon)</li>
+ <li><b>Brand</b> + skrócony tytuł produktu</li>
+ <li><b>Theme tags</b> kolorowe pille z claimami, które listing czyni (np. „chemical-free", „pediatric-safe")</li>
+ <li><b>Cena · Rating ★ · Liczba reviews · 30d revenue</b></li>
+ <li>Kliknięcie karty otwiera <b>modal z pełnymi bulletami, opisem i wszystkimi zdjęciami</b> produktu</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Jeden widok = <b>cała konkurencja na talerzu</b>. Możesz w 5 min przeskanować 10–20 top listingów, otworzyć dowolny w modalu i zobaczyć dokładnie jak konkurent komunikuje się z klientem, jakie zdjęcia ma, jakie A+ content.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-17.png" alt="Competitor Overview Grid" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Competitor Overview Grid</div>
+ <div class="placeholder-fname" style="display:none">screen-17.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 2 CLAIMS MATRIX -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">2</div>
+ <h3>Claims Matrix heatmapa twierdzeń marketingowych</h3>
+ </div>
+ <div class="what">Tabela: wiersze = konkurenci, kolumny = themes (claims). Wypełnione komórki = listing zawiera ten claim</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Co pokazuje</h4>
+ <ul>
+ <li><b>Wiersze</b> = każdy konkurent z grid'a powyżej (brand + ASIN)</li>
+ <li><b>Kolumny</b> = themes/claims wykryte w listingach (np. „Non-toxic", „Discreet design", „Ready-to-use", „Value pack")</li>
+ <li><b>Zielona kropka</b> = konkurent twierdzi to w tytule / bullet'ach / opisie</li>
+ <li><b>Szara kropka</b> = nie twierdzi</li>
+ <li>Sortowalne kolumny od najczęstszych claimów do najrzadszych</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>Pokazuje na pierwszy rzut oka <b>kto się jak pozycjonuje</b>. Jeśli 10/15 konkurentów twierdzi „non-toxic" a tylko 2/15 „long-lasting", widać gdzie jest tłok a gdzie luka. Pod spodem są bary z <b>częstotliwością każdego claima</b>.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-18.png" alt="Claims Matrix heatmap" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Claims Matrix heatmap</div>
+ <div class="placeholder-fname" style="display:none">screen-18.png</div>
+ </div>
+
+ <div class="shot" style="margin-top:14px">
+ <img src="screen-18b.png" alt="Claim adoption bars" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Claim frequency / adoption bars</div>
+ <div class="placeholder-fname" style="display:none">screen-18b.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 3 VOC GAP ANALYSIS -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">3</div>
+ <h3>VOC ↔ Claims Gap Analysis luki między obietnicą a klientem</h3>
+ </div>
+ <div class="what">Cross-reference: skargi klientów (z Tab 3) vs. obietnice w listingach (z bloku 2 wyżej)</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Kolumny tabeli</h4>
+ <ul>
+ <li><b>VOC Topic</b> temat skargi z Reviews VOC (np. „Flies Attracted But Not Trapped")</li>
+ <li><b>Customer %</b> udział negatywnych opinii wspominających ten temat</li>
+ <li><b>Addressed by</b> ilu z N konkurentów <i>obiecuje</i> rozwiązanie tego problemu w listingu + lista marek</li>
+ <li><b>Severity</b> <span class="pill" style="background:#fee2e2;color:#991b1b;font-size:.62rem;padding:2px 8px;border:none;display:inline">HIGH</span> (≥20% skarg, ≤1 konkurent adresuje), <span class="pill" style="background:#fef3c7;color:#92400e;font-size:.62rem;padding:2px 8px;border:none;display:inline">MED</span>, <span class="pill" style="background:#dcfce7;color:#166534;font-size:.62rem;padding:2px 8px;border:none;display:inline">LOW</span></li>
+ <li><b>Whitespace</b> = <code>true</code> gdy ZERO konkurentów adresuje ten problem (najsilniejszy sygnał)</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Wartość biznesowa</h4>
+ <p>To <b>najinteligentniejsza sekcja całego dashboardu</b>. Łączy dwie strony równania: <i>czego klient chce</i> + <i>co konkurencja obiecuje</i>.
+ HIGH severity row = klienci tego chcą, nikt tego nie obiecuje = <b>natychmiastowa szansa</b> na różnicowanie.</p>
+ </div>
+ </div>
+
+ <div class="shot">
+ <img src="screen-19.png" alt="VOC ↔ Claims Gap Analysis" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT VOC Gap Analysis</div>
+ <div class="placeholder-fname" style="display:none">screen-19.png</div>
+ </div>
+ </div>
+
+ <!-- BLOCK 4 WHITESPACE + SATURATION + RECS -->
+ <div class="block">
+ <div class="block-head">
+ <div class="block-num">4</div>
+ <h3>Whitespace + Saturation + Strategic Recommendations</h3>
+ </div>
+ <div class="what">Trzy sekcje syntetyczne: gdzie jest pusta przestrzeń, co jest nasycone, jakie konkretne kroki podjąć</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Whitespace Opportunities</h4>
+ <ul>
+ <li>Themes, których twierdzi <b>≤25% konkurentów</b> pusta przestrzeń marketingowa</li>
+ <li>Każda karta pokazuje: nazwa claima, ile/N konkurentów go używa, kto konkretnie</li>
+ <li>To są <b>hero bullety</b> do Twojego listingu</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Saturated Claims (≥60%)</h4>
+ <ul>
+ <li>Claimy, które robią prawie wszyscy <b>table-stakes</b></li>
+ <li>Musisz je mieć, ale nie dadzą Ci przewagi</li>
+ <li>Trzymaj jako <b>parity bullety</b>, nie hero</li>
+ </ul>
+ </div>
+ </div>
+
+ <div class="value-strip">
+ <b>Strategic Recommendations</b> sekcja zbiorcza pod spodem. Każda karta = <b>finding</b> (co mówi data) + <b>implication</b> (co z tym zrobić).
+ Auto-generowane na podstawie HIGH-severity VOC gaps + największych whitespace'ów. Gotowa lista „to-do" dla Twojego copywritera i designera.
+ </div>
+
+ <div class="shot">
+ <img src="screen-20.png" alt="Whitespace + Saturated + Strategic Recommendations" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.nextElementSibling.nextElementSibling.style.display='block';">
+ <div class="placeholder-title" style="display:none">SCREENSHOT Whitespace / Saturation / Strategic Recs</div>
+ <div class="placeholder-fname" style="display:none">screen-20.png</div>
+ </div>
+ </div>
+
+ <div class="value-strip" style="margin-top:8px">
+ <b>Podsumowanie Tab 4:</b> bierzemy Twoją listę konkurentów per rynek, pobieramy ich pełne listingi, AI tagguje claimy,
+ cross-referujemy z VOC z Tab 3 i otrzymujesz <b>konkretne instrukcje co zmienić w listingu</b> który claim dodać jako hero,
+ który usunąć z hero i przenieść do parity, jakie zdjęcia zrobić, jakie A+ moduły zbudować.
+ </div>
+ </div>
+
+ <!-- ─── TAB 5: CREATIVE BRIEFS (PROPOSED) ─────────────────────────────────────────────── -->
+ <div class="tab-section">
+ <h2 style="border-bottom-color:#f59e0b">Tab 5 Creative Briefs · A+ Content <span style="font-size:.7em;background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:14px;margin-left:10px;vertical-align:middle">PROPOZYCJA · DO ROZWAŻENIA</span></h2>
+ <p class="sub">Naturalne rozszerzenie poprzednich tabów. Wszystko, co wyciągniemy z <b>VOC</b> (Tab 3) i <b>MDD</b> (Tab 4) ma postać wniosków biznesowych. Następny krok = przekuć to w <b>konkretne briefy dla zespołu kreatywnego</b>.</p>
+
+ <div class="why-tab" style="background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border-color:#fbbf24;border-left-color:#f59e0b">
+ <h3 style="color:#92400e">🎯 Dlaczego ten tab warto rozważyć</h3>
+ <p style="color:#78350f">Dashboard mówi <i>co</i> zrobić, ale Ty i tak musisz to przekuć w briefy dla designera, fotografa, copywritera A+. Robimy ten <b>ostatni krok automatycznie</b> jako most między analizą a wykonaniem.</p>
+ <div class="why-grid">
+ <div style="background:rgba(255,255,255,.6)">
+ <h4 style="color:#92400e">Co zyskujesz</h4>
+ <p style="color:#78350f"><b>Oszczędność 5–10h pracy per launch</b>. Brief generowany z VOC + MDD trafia bezpośrednio do designera bez „efektu głuchego telefonu". Każde zdjęcie i każdy moduł A+ ma <b>uzasadnienie w danych</b> (np. „pokazujemy pet-safety bo 13.6% buyers motivation").</p>
+ </div>
+ <div style="background:rgba(255,255,255,.6)">
+ <h4 style="color:#92400e">Bez tego tabu</h4>
+ <p style="color:#78350f">Wnioski z dashboardu leżą w PDF. Designer robi „ładne zdjęcia" zamiast strategicznych. A+ content jest <b>ogólny</b> zamiast adresować konkretne unmet needs. Tracisz konwersję bo komunikacja nie odpowiada na realne pain pointy klientów.</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="block" style="border-color:#f59e0b">
+ <div class="block-head">
+ <div class="block-num" style="background:#f59e0b">💡</div>
+ <h3>Co zawierałby tab Creative Briefs</h3>
+ </div>
+ <div class="what">Per kraj (lub uniwersalnie) gotowe wytyczne dla grafika, fotografa, copywritera A+ content</div>
+
+ <div class="block-grid">
+ <div class="block-col">
+ <h4>Brief dla fotografa / grafika (hero images)</h4>
+ <ul>
+ <li><b>Co pokazać na zdjęciu #1</b> (hero) claim z Whitespace (Tab 4) lub TOP Buyers Motivation (Tab 3)</li>
+ <li><b>Zdjęcia #2–7</b> w kolejności adresują kolejne wątki z VOC (np. „pokaż użycie w kuchni" jeśli kitchen scenario = 46.5%)</li>
+ <li><b>Anty-wytyczne</b> czego NIE pokazywać (np. claimy z Saturated bucket nie powinny być hero)</li>
+ <li><b>Reference shots</b> linki do hero zdjęć top konkurentów z Tab 4 (do inspiracji + benchmark)</li>
+ </ul>
+ </div>
+ <div class="block-col">
+ <h4>Brief na A+ Content</h4>
+ <ul>
+ <li><b>Moduł 1</b> adresuj #1 negative topic z VOC (np. „Flies Attracted But Not Trapped" → moduł „How Our Trap Actually Catches")</li>
+ <li><b>Moduł 2</b> wzmocnij #1 positive topic (np. „Discreet Design" → moduł z aesthetic shots)</li>
+ <li><b>Moduł 3</b> claim z Whitespace, którego konkurenci nie pokazują</li>
+ <li><b>Moduł porównawczy</b> Twoja marka vs. najgroźniejszy konkurent z MDD na kluczowych claimach</li>
+ <li><b>Section Q&amp;A</b> pre-empt unmet needs z Customer Expectations</li>
+ </ul>
+ </div>
+ </div>
+
+ <div class="value-strip" style="background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);border-color:#fbbf24;color:#78350f">
+ <b>Dlaczego ten tab ma sens:</b> dashboard mówi <i>co</i> zrobić, ale klient i tak musi to przekuć w briefy.
+ Robimy ten ostatni krok automatycznie <b>oszczędzamy 5–10h pracy</b> per launch produktu i eliminujemy „efekt głuchego telefonu" między analitykiem a kreatywnymi.
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ─── FALLBACK SCRIPT fires for all broken/missing screenshots, including cached 404s ─── -->
+ <script>
+ (function showPlaceholderIfImageMissing() {
+ function reveal(img) {
+ img.style.display = 'none';
+ var t = img.nextElementSibling;
+ if (t) { t.style.display = 'block'; var f = t.nextElementSibling; if (f) f.style.display = 'block'; }
+ }
+ document.querySelectorAll('.shot img').forEach(function(img) {
+ img.addEventListener('error', function() { reveal(img); });
+ // If image already finished loading (cached) and failed, reveal immediately
+ if (img.complete && (img.naturalWidth === 0 || img.naturalHeight === 0)) reveal(img);
+ });
+ })();
+ </script>
+
+</div>
+</body>
+</html>
